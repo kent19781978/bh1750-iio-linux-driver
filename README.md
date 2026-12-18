@@ -6,7 +6,6 @@ An out-of-tree **Linux 6.8 I²C + IIO kernel driver** for the ROHM **BH1750FVI**
 
 本專題在 Jetson Orin Nano Developer Kit Super 上，以外掛（out-of-tree）核心模組讀取 BH1750FVI 環境光感測器，透過 Linux IIO 子系統的 `in_illuminance_raw` 與 `in_illuminance_scale` 提供照度資料；使用者空間 C 程式以固定間隔顯示照度並可寫入 CSV。另附 Device Tree overlay 原始檔與原始 I²C 基準測試腳本。
 
-![Hardware setup](assets/hardware_setup.jpg)
 
 ## Highlights
 
