@@ -1,0 +1,32 @@
+# Kernel module build artifacts
+*.o
+*.o.*
+*.ko
+*.ko.*
+*.mod
+*.mod.c
+*.mod.o
+*.cmd
+.*.cmd
+modules.order
+Module.symvers
+.tmp_versions/
+.cache.mk
+
+# Userspace binary
+bh1750_read
+
+# Compiled device tree overlays
+*.dtbo
+
+# Documents
+*.pptx
+*.pdf
+*.docx
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

@@ -1,0 +1,55 @@
+BH1750 course project — Jetson environmental inventory
+2026-11-18T10:58:01+08:00
+
+$ systemd-detect-virt
+none
+
+$ uname -a
+Linux localhost 6.8.12-1021-tegra #1 SMP PREEMPT Thu Aug  6 21:56:04 PDT 2026 aarch64 aarch64 aarch64 GNU/Linux
+
+$ cat /proc/device-tree/{model,compatible}
+NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super
+nvidia,p3768-0000+p3767-0005-super
+nvidia,p3767-0005
+nvidia,tegra234
+
+$ cat /etc/nv_tegra_release
+# R39 (release), REVISION: 2.1, GCID: 46758480, BOARD: generic, EABI: aarch64, DATE: Fri Aug  7 05:54:22 AM UTC 2026
+# KERNEL_VARIANT: oot
+
+$ dpkg-query -W nvidia-jetpack nvidia-l4t-kernel-headers
+nvidia-jetpack	7.2.1-b49
+nvidia-l4t-kernel-headers	6.8.12-tegra-39.2.1-20260806224157
+
+$ gcc --version; make --version; dtc --version; i2cdetect -V
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+GNU Make 4.3
+Version: DTC 1.7.0
+i2cdetect version 4.3
+
+$ make -s -C /lib/modules/$(uname -r)/build kernelrelease
+6.8.12-1021-tegra
+
+Headers and symbol versions
+/usr/src/linux-headers-6.8.12-1021-tegra-ubuntu24.04_aarch64/3rdparty/canonical/linux-noble
+Module.symvers present
+CONFIG_MODULES=y
+CONFIG_MODVERSIONS=y
+CONFIG_MODULE_SIG=y
+CONFIG_I2C=y
+CONFIG_I2C_CHARDEV=y
+CONFIG_I2C_TEGRA=y
+CONFIG_IIO=y
+# CONFIG_BH1750 is not set
+
+P3768 J12 Pin 3/5: SoC I2C8. NVIDIA packaged base DTB /__symbols__/gen8_i2c:
+/bus@0/i2c@c250000
+
+Live DT alias i2c7: /bus@0/i2c@c250000
+Live I2C adapter name: c250000.i2c
+Live I2C adapter DT node: /sys/firmware/devicetree/base/bus@0/i2c@c250000
+Live I2C adapter node status: okay
+crw-rw---- root:i2c /dev/i2c-7
+
+$ cat /etc/os-release
+PRETTY_NAME="Ubuntu 24.04.4 LTS"

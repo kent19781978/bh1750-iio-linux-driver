@@ -1,0 +1,15 @@
+Round 1: concurrent ./bh1750_read -n 1
+2026-11-18T11:02:42+0800 raw=159 scale=0.833333333 lux=132.500
+2026-11-18T11:02:42+0800 raw=158 scale=0.833333333 lux=131.667
+Both readers completed in 0.379 s.
+
+Round 2: concurrent ./bh1750_read -n 1
+2026-11-18T11:02:42+0800 raw=158 scale=0.833333333 lux=131.667
+2026-11-18T11:02:43+0800 raw=159 scale=0.833333333 lux=132.500
+Both readers completed in 0.383 s.
+
+Round 3: concurrent ./bh1750_read -n 1
+2026-11-18T11:02:43+0800 raw=158 scale=0.833333333 lux=131.667
+2026-11-18T11:02:43+0800 raw=158 scale=0.833333333 lux=131.667
+Both readers completed in 0.376 s.
+

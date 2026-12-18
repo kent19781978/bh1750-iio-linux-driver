@@ -1,0 +1,8 @@
+$ fdtoverlay -i /boot/tegra234-p3768-0000+p3767-0005-nv-super.dtb -o <tmp> overlay/bh1750-j12-23.dtbo
+/bus@0/i2c@c250000/light-sensor@23 compatible=rohm,bh1750fvi reg=0x23; parent status=okay
+$ fdtoverlay -i /boot/tegra234-p3768-0000+p3767-0005-nv-super.dtb -o <tmp> overlay/bh1750-j12-5c.dtbo
+/bus@0/i2c@c250000/light-sensor@5c compatible=rohm,bh1750fvi reg=0x5c; parent status=okay
+$ fdtoverlay -i /sys/firmware/fdt -o <tmp> overlay/bh1750-j12-23.dtbo
+/bus@0/i2c@c250000/light-sensor@23 compatible=rohm,bh1750fvi reg=0x23; alias i2c7 confirmed
+$ fdtoverlay -i /sys/firmware/fdt -o <tmp> overlay/bh1750-j12-5c.dtbo
+/bus@0/i2c@c250000/light-sensor@5c compatible=rohm,bh1750fvi reg=0x5c; alias i2c7 confirmed

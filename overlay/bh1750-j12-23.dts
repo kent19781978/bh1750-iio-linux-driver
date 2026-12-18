@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/dts-v1/;
+/plugin/;
+
+/ {
+	overlay-name = "BH1750 course sensor at 0x23";
+	jetson-header-name = "Jetson 40pin Header";
+	compatible = "nvidia,p3768-0000+p3767-0005-super",
+		     "nvidia,p3768-0000+p3767-0005";
+
+	fragment@0 {
+		target-path = "/bus@0/i2c@c250000";
+
+		__overlay__ {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			light-sensor@23 {
+				compatible = "rohm,bh1750fvi";
+				reg = <0x23>;
+			};
+		};
+	};
+};

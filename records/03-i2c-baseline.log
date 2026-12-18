@@ -1,0 +1,13 @@
+
+[2026-11-18T10:53:25+08:00] BH1750 I2C baseline on /dev/i2c-7
+$ i2ctransfer -y 7 w1@0x23 0x01
+$ i2ctransfer -y 7 w1@0x23 0x07
+$ i2ctransfer -y 7 w1@0x23 0x42
+$ i2ctransfer -y 7 w1@0x23 0x65
+$ i2ctransfer -y 7 w1@0x23 0x20
+$ i2ctransfer -y 7 r2@0x23
+address=0x23 bytes="0x00 0x93" raw=147 lux=122.500
+$ i2ctransfer -y 7 w1@0x5c 0x01
+Error: Sending messages failed: Remote I/O error
+
+Exit status: 0

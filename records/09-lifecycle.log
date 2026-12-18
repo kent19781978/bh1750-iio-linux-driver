@@ -1,0 +1,12 @@
+[2026-11-18T11:01:32+08:00] Runtime client and module lifecycle
+$ echo 0x23 > /sys/bus/i2c/devices/i2c-7/delete_device
+$ rmmod bh1750_course
+bh1750-course: No such device
+Verified: I2C client, module and IIO endpoint were removed.
+$ insmod ./bh1750_course.ko
+$ echo bh1750_course 0x23 > /sys/bus/i2c/devices/i2c-7/new_device
+Driver: /sys/bus/i2c/drivers/bh1750_course
+$ ./bh1750_read -n 1
+2026-11-18T11:01:32+0800 raw=2 scale=0.833333333 lux=1.667
+Verified: IIO sample after reload.
+Lifecycle exit status: 0

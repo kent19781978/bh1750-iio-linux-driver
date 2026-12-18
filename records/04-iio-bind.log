@@ -1,0 +1,13 @@
+$ insmod ./bh1750_course.ko
+$ echo bh1750_course 0x23 > /sys/bus/i2c/devices/i2c-7/new_device
+$ readlink -f /sys/bus/i2c/devices/7-0023/driver
+/sys/bus/i2c/drivers/bh1750_course
+/sys/bus/i2c/devices/7-0023/iio:device0
+name=bh1750-course
+in_illuminance_raw=141
+in_illuminance_scale=0.833333333
+
+$ dmesg | grep -E "7-0023|bh1750_course"
+[ 1626.213662] bh1750_course: module verification failed: signature and/or required key missing - tainting kernel
+[ 1626.215744] bh1750_course 7-0023: BH1750 course IIO device registered
+[ 1626.215789] i2c i2c-7: new_device: Instantiated device bh1750_course at 0x23

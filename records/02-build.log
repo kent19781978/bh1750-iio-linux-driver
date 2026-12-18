@@ -1,0 +1,29 @@
+$ make module overlays
+make -C "/lib/modules/6.8.12-1021-tegra/build" M="<repo>" modules
+make[1]: Entering directory '/usr/src/linux-headers-6.8.12-1021-tegra-ubuntu24.04_aarch64/3rdparty/canonical/linux-noble'
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: gcc (Ubuntu 13.2.0-23ubuntu4) 13.2.0
+  You are using:           gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+  CC [M]  <repo>/bh1750_course.o
+  MODPOST <repo>/Module.symvers
+  CC [M]  <repo>/bh1750_course.mod.o
+  LD [M]  <repo>/bh1750_course.ko
+make[1]: Leaving directory '/usr/src/linux-headers-6.8.12-1021-tegra-ubuntu24.04_aarch64/3rdparty/canonical/linux-noble'
+dtc -@ -I dts -O dtb -o overlay/bh1750-j12-23.dtbo overlay/bh1750-j12-23.dts
+dtc -@ -I dts -O dtb -o overlay/bh1750-j12-5c.dtbo overlay/bh1750-j12-5c.dts
+
+$ make all
+make -C "/lib/modules/6.8.12-1021-tegra/build" M="<repo>" modules
+make[1]: Entering directory '/usr/src/linux-headers-6.8.12-1021-tegra-ubuntu24.04_aarch64/3rdparty/canonical/linux-noble'
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: gcc (Ubuntu 13.2.0-23ubuntu4) 13.2.0
+  You are using:           gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+make[1]: Leaving directory '/usr/src/linux-headers-6.8.12-1021-tegra-ubuntu24.04_aarch64/3rdparty/canonical/linux-noble'
+cc  -O2 -std=c11 -Wall -Wextra -Wpedantic  -o bh1750_read bh1750_read.c 
+
+$ file bh1750_course.ko bh1750_read
+bh1750_course.ko: ELF 64-bit LSB relocatable, ARM aarch64, version 1 (SYSV), BuildID[sha1]=90967d121de130fe91c6f705bf758cbad2387e5d, with debug_info, not stripped
+bh1750_read:      ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=5aa4142186c599a6df7fb5dd44e4fa562c53e0c3, for GNU/Linux 3.7.0, not stripped
+
+$ modinfo -F vermagic ./bh1750_course.ko
+6.8.12-1021-tegra SMP preempt mod_unload modversions aarch64
